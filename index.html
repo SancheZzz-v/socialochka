@@ -297,6 +297,85 @@ main,footer{position:relative;z-index:1}
 .dev__panel .nav__vk{display:flex;width:fit-content;margin:0 auto}
 @media (max-width:560px){.dev__panel{padding:24px 16px 26px}}
 
+/* comments (VK widget) */
+.comments{padding-bottom:56px}
+.comments__panel{max-width:920px;margin:0 auto;padding:28px 36px 32px;border-radius:24px;background:rgba(36,16,70,.55);border:1px solid var(--line);box-shadow:0 26px 60px -32px rgba(0,0,0,.85), 0 0 60px -28px rgba(139,92,255,.55)}
+.comments__title{margin:0 0 18px;font-size:clamp(1.55rem,3.2vw,2.2rem);font-weight:900;letter-spacing:-.02em;line-height:1.1;text-shadow:0 2px 0 #2a0a4a, 0 0 24px rgba(255,62,165,.45)}
+#vk_comments{min-height:48px}
+.comments__note{margin:0;color:var(--muted);font-size:.95rem;line-height:1.55}
+.comments__note[hidden]{display:none}
+@media (max-width:560px){.comments__panel{padding:22px 16px 24px}}
+
+/* mobile "leave a comment" pill: sticks to the bottom of the screen, then scrolls away with the page */
+.comment-cta{display:none}
+@media (max-width:640px){
+  .comment-cta{
+    position:sticky;bottom:14px;z-index:40;
+    display:flex;align-items:center;gap:10px;
+    width:calc(100% - 32px);max-width:420px;
+    margin:0 auto 14px;
+    padding:13px 16px 13px 20px;
+    border-radius:999px;
+    text-decoration:none;
+    font-weight:700;font-size:.95rem;color:#f2e8ff;
+    background:rgba(36,16,70,.62);
+    border:1px solid rgba(255,255,255,.26);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    box-shadow:0 14px 34px -16px rgba(0,0,0,.85), 0 0 28px -12px rgba(255,62,165,.55);
+    transition:background .18s ease, border-color .18s ease, transform .12s ease;
+  }
+  .comment-cta:active{transform:translateY(1px)}
+  .comment-cta:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .comment-cta span{flex:1 1 auto;text-align:left}
+  .comment-cta svg{flex:0 0 auto;width:20px;height:20px;color:var(--pink-2)}
+}
+
+/* desktop comment dock: fixed bottom-right pill, expands into a textarea, hides when the comments section is reached */
+.comment-dock{position:fixed;right:24px;bottom:24px;z-index:45;display:none;transition:opacity .2s ease, transform .2s ease}
+@media (min-width:641px){.comment-dock{display:block}}
+.comment-dock.is-hidden{opacity:0;pointer-events:none;transform:translateY(12px)}
+.comment-dock__toggle{
+  display:flex;align-items:center;gap:10px;
+  padding:13px 16px 13px 20px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.26);
+  background:rgba(36,16,70,.62);color:#f2e8ff;
+  font:inherit;font-weight:700;font-size:.95rem;line-height:1.2;cursor:pointer;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:0 14px 34px -16px rgba(0,0,0,.85), 0 0 28px -12px rgba(255,62,165,.55);
+  transition:background .18s ease, border-color .18s ease, transform .12s ease;
+}
+.comment-dock__toggle:hover{background:rgba(255,62,165,.24);border-color:rgba(255,62,165,.55)}
+.comment-dock__toggle:active{transform:translateY(1px)}
+.comment-dock__toggle:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.comment-dock__toggle svg{width:20px;height:20px;color:var(--pink-2)}
+.comment-dock.is-open .comment-dock__toggle{display:none}
+.comment-dock__panel{
+  display:none;width:360px;max-width:calc(100vw - 48px);
+  padding:12px 14px 10px;border-radius:18px;
+  background:rgba(36,16,70,.68);border:1px solid rgba(255,255,255,.24);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:0 20px 50px -18px rgba(0,0,0,.9), 0 0 36px -16px rgba(255,62,165,.5);
+  transform-origin:100% 100%;
+  animation:dockOpen .2s ease;
+}
+.comment-dock.is-open .comment-dock__panel{display:block}
+@keyframes dockOpen{from{transform:scale(.5);opacity:.3}to{transform:scale(1);opacity:1}}
+.comment-dock__text{display:block;width:100%;min-height:84px;resize:none;border:0;outline:none;background:transparent;color:#fff;font:inherit;font-size:.95rem;line-height:1.5}
+.comment-dock__text::placeholder{color:var(--muted);opacity:.9}
+.comment-dock__actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.comment-dock__hint{font-size:.78rem;line-height:1.35;color:var(--muted)}
+.comment-dock__send{
+  flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#ff3ea5,#8b5cff);color:#fff;
+  box-shadow:0 8px 22px -8px rgba(255,62,165,.85);
+  transition:transform .12s ease, box-shadow .18s ease;
+}
+.comment-dock__send:hover{transform:translateY(-1px);box-shadow:0 10px 26px -8px rgba(255,62,165,.95)}
+.comment-dock__send:active{transform:translateY(0)}
+.comment-dock__send:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.comment-dock__send svg{width:18px;height:18px}
+
 /* footer */
 .footer{border-top:1px solid var(--line);padding:26px 0 40px;background:rgba(12,4,30,.5)}
 .footer__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px}
@@ -562,6 +641,19 @@ main,footer{position:relative;z-index:1}
       </a>
     </div>
   </section>
+
+  <section class="comments wrap" id="comments" aria-labelledby="comments-title">
+    <div class="comments__panel">
+      <h2 class="comments__title" id="comments-title">Комментарии</h2>
+      <div id="vk_comments"></div>
+      <p class="comments__note" id="comments-note">Комментарии скоро появятся.</p>
+    </div>
+  </section>
+
+  <a class="comment-cta" href="#comments" aria-label="Оставить комментарий — перейти к комментариям">
+    <span>Оставить комментарий</span>
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h15m0 0-5.5-5.5M19 12l-5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
 </main>
 
 <footer class="footer">
@@ -573,6 +665,23 @@ main,footer{position:relative;z-index:1}
     <p class="footer__note">Карточки персонажей — часть коллекции.</p>
   </div>
 </footer>
+
+<div class="comment-dock" id="comment-dock">
+  <button type="button" class="comment-dock__toggle" id="comment-dock-toggle" aria-expanded="false" aria-controls="comment-dock-panel">
+    <span>Оставить комментарий</span>
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h15m0 0-5.5-5.5M19 12l-5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <form class="comment-dock__panel" id="comment-dock-panel">
+    <label class="sr-only" for="comment-dock-text">Комментарий</label>
+    <textarea class="comment-dock__text" id="comment-dock-text" rows="3" maxlength="2000" placeholder="Написать комментарий…"></textarea>
+    <div class="comment-dock__actions">
+      <span class="comment-dock__hint" id="comment-dock-hint" role="status" aria-live="polite"></span>
+      <button type="submit" class="comment-dock__send" aria-label="Перейти к комментариям">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h15m0 0-5.5-5.5M19 12l-5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </form>
+</div>
 
 <script>
 (function () {
@@ -787,6 +896,85 @@ main,footer{position:relative;z-index:1}
       label.textContent = open ? 'Подробнее' : 'Скрыть';
     });
   });
+})();
+
+(function () {
+  'use strict';
+
+  var box = document.getElementById('vk_comments');
+  var note = document.getElementById('comments-note');
+  if (!box) return;
+
+  var API_ID = '55007734';
+  if (!API_ID || API_ID.charAt(0) === '_') {
+    if (note) note.textContent = 'Комментарии скоро появятся.';
+    return;
+  }
+
+  var s = document.createElement('script');
+  s.src = 'https://vk.ru/js/api/openapi.js?169';
+  s.async = true;
+  s.onload = function () {
+    if (!window.VK) { if (note) note.textContent = 'Не удалось загрузить комментарии.'; return; }
+    window.VK.init({ apiId: API_ID, onlyWidgets: true });
+    window.VK.Widgets.Comments('vk_comments', { limit: 10, attach: '*' });
+    if (note) note.hidden = true;
+  };
+  s.onerror = function () { if (note) note.textContent = 'Не удалось загрузить комментарии.'; };
+  document.body.appendChild(s);
+})();
+
+(function () {
+  'use strict';
+
+  var dock = document.getElementById('comment-dock');
+  if (!dock) return;
+  var toggle = document.getElementById('comment-dock-toggle');
+  var panel = document.getElementById('comment-dock-panel');
+  var text = document.getElementById('comment-dock-text');
+  var hint = document.getElementById('comment-dock-hint');
+  var section = document.getElementById('comments');
+
+  function setOpen(open) {
+    dock.classList.toggle('is-open', open);
+    if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && text) { try { text.focus(); } catch (err) {} }
+  }
+
+  if (toggle) toggle.addEventListener('click', function () { setOpen(true); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && dock.classList.contains('is-open')) setOpen(false);
+  });
+  document.addEventListener('pointerdown', function (e) {
+    if (dock.classList.contains('is-open') && !dock.contains(e.target)) setOpen(false);
+  });
+
+  if (panel) {
+    panel.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var val = text ? text.value.trim() : '';
+      if (val) {
+        try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(val); } catch (err) {}
+        if (hint) hint.textContent = 'Текст скопирован — вставьте его в комментарии ниже.';
+      }
+      if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    if (text) {
+      text.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && panel.requestSubmit) { e.preventDefault(); panel.requestSubmit(); }
+      });
+    }
+  }
+
+  if (section && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        dock.classList.toggle('is-hidden', en.isIntersecting);
+      });
+    }, { threshold: 0.15 });
+    io.observe(section);
+  }
 })();
 
 </script>
